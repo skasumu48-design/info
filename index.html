@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DYNAMIC — Cultural Identity & EDI (Infographic Vertical)</title>
+  <style>
+    :root{
+      --green:#008751;--green-dark:#005a35;--neutral:#2d3748;--bg:#f7fafc;
+      --width:1080px;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);font-family:Inter, 'Open Sans', sans-serif;}
+    . canvas{width:var(--width);max-width:100%;height:auto;margin:20px auto;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,0.12);}
+    
+    /* HERO */
+    .hero{background:linear-gradient(180deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:140px 120px 80px;text-align:center}
+    .hero h1{font-family:'Montserrat',sans-serif;font-size:110px;margin:0;letter-spacing:10px;font-weight:900;animation:fadeInDown 1s ease-out}
+    .hero p. lead{font-size:28px;color:rgba(255,255,255,0.95);margin-top:18px;font-style:italic;animation:fadeIn 1. 5s ease-out}
+    .hero p. by{margin-top:22px;font-size:18px;opacity:0. 95;font-weight:600;animation:fadeIn 2s ease-out}
+    
+    /* ANIMATIONS */
+    @keyframes fadeInDown{
+      from{opacity:0;transform:translateY(-30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes fadeIn{
+      from{opacity:0}
+      to{opacity:1}
+    }
+    @keyframes slideInLeft{
+      from{opacity:0;transform:translateX(-30px)}
+      to{opacity:1;transform:translateX(0)}
+    }
+    @keyframes growLine{
+      from{height:0}
+      to{height:100%}
+    }
+    @keyframes pulse{
+      0%, 100%{transform:scale(1)}
+      50%{transform:scale(1. 15)}
+    }
+    @keyframes counterSpin{
+      from{transform:rotate(0deg) scale(0.8);opacity:0}
+      to{transform:rotate(360deg) scale(1);opacity:1}
+    }
+    
+    /* LAYOUT - FIXED WITH WHITE BACKGROUND */
+    .body-wrap{display:flex;align-items:flex-start;min-height:2000px;position:relative;padding-left:80px;background:#fff}
+    
+    /* RULER + ICONS */
+    .ruler{width:80px;background:transparent;padding:40px 0;position:absolute;left:0;top:0;flex-shrink:0}
+    .ruler-inner{position:sticky;top:40px;height:800px;display:flex;justify-content:center}
+    .ruler . ticks{height:100%;width:6px;background:linear-gradient(180deg,var(--green-dark),var(--green));border-radius:4px;position:relative;animation:growLine 2s ease-out}
+    .tick-mark{position:absolute;left:50%;transform:translateX(-50%);width:40px;height:40px;background:#fff;border:3px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .tick-mark svg{width:20px;height:20px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .tick-mark:nth-child(1){top:5%;animation:pulse 2s ease-in-out infinite}
+    .tick-mark:nth-child(2){top:35%;animation:pulse 2s ease-in-out infinite;animation-delay:0.3s}
+    .tick-mark:nth-child(3){top:65%;animation:pulse 2s ease-in-out infinite;animation-delay:0.6s}
+    .tick-mark:nth-child(4){top:95%;animation:pulse 2s ease-in-out infinite;animation-delay:0.9s}
+    
+    /* LABELS */
+    .labels{position:absolute;left:100px;top:40px;width:160px;height:800px;pointer-events:none}
+    .label{position:absolute;font-size:11px;color:var(--neutral);line-height:1. 3;animation:slideInLeft 1s ease-out;opacity:0;animation-fill-mode:forwards;background:#fff;padding:6px 10px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:3px solid var(--green)}
+    .label:nth-child(1){top:5%;animation-delay:0.5s}
+    .label:nth-child(2){top:35%;animation-delay:0.8s}
+    .label:nth-child(3){top:65%;animation-delay:1. 1s}
+    .label:nth-child(4){top:95%;animation-delay:1. 4s}
+    . label . tag{display:block;color:var(--green);font-weight:700;margin-bottom:3px;font-size:12px}
+    
+    /* MAIN CONTENT */
+    .main{flex:1;padding:40px 80px 60px 180px;position:relative}
+    
+    /* SECTIONS - NO FADE ANIMATION */
+    . section{margin-bottom:70px}
+    
+    . kicker{font-family:'Montserrat',sans-serif;color:var(--green);font-weight:800;font-size:22px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+    .heading{font-family:'Montserrat',sans-serif;font-size:46px;color:var(--neutral);margin:10px 0 20px}
+    .copy{font-size:18px;line-height:1.8;color:var(--neutral);max-width:900px}
+    
+    /* UTILITY */
+    .stat-row{display:flex;gap:40px;align-items:center;margin-top:30px}
+    .stat-circle{width:180px;height:180px;border-radius:50%;background:conic-gradient(var(--green) 0 72%, #e6f3ec 72% 100%);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--neutral);font-size:26px;animation:counterSpin 1.5s ease-out;animation-delay:0.5s;opacity:0;animation-fill-mode:forwards;flex-shrink:0}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:30px}
+    .box{background:linear-gradient(180deg,#fff 0%,#f8fffb 100%);border:2px solid rgba(0,135,81,0.06);padding:28px;border-radius:12px;transition:transform 0.3s ease, box-shadow 0.3s ease}
+    .box:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,135,81,0.15)}
+    .box h4{font-family:'Montserrat',sans-serif;color:var(--green);font-size:20px;margin-bottom:12px}
+    .box ul{margin:0;padding-left:18px}
+    .box li{margin-bottom:12px;font-size:16px;color:var(--neutral)}
+    
+    . edi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:10px}
+    .card{padding:28px;border-radius:12px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.06);border-top:6px solid var(--green);transition:transform 0.3s ease, box-shadow 0.3s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(0,0,0,0.12)}
+    .card. equity{border-top-color:#ef4444}. card.diversity{border-top-color:#3b82f6}.card.inclusion{border-top-color:#22c55e}
+    .card h5{font-family:'Montserrat',sans-serif;margin:0 0 10px;font-size:18px}
+    .card p{font-size:15px;color:var(--neutral);line-height:1.7}
+    . stat{margin-top:12px;font-size:13px;font-weight:600;color:var(--green);font-style:italic}
+    
+    /* FOOTER - GREEN BACKGROUND */
+    .footer{background:linear-gradient(180deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:60px 100px;text-align:center;animation:fadeIn 1.5s ease-out;animation-delay:1.5s;opacity:0;animation-fill-mode:forwards}
+    
+    /* RESPONSIVE */
+    @media(max-width:1100px){
+      :root{--width:920px}
+      .hero h1{font-size:80px}
+      .body-wrap{padding-left:60px}
+      .ruler{width:60px}
+      .labels{left:80px;width:140px}
+      .main{padding-left:140px;padding-right:40px}
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <header class="hero">
+      <h1>DYNAMIC</h1>
+      <p class="lead">Constantly evolving, adapting, and learning</p>
+      <p class="by">By Saheed Kasumu</p>
+    </header>
+
+    <div class="body-wrap">
+      <aside class="ruler">
+        <div class="ruler-inner">
+          <div class="ticks">
+            <div class="tick-mark">
+              <svg viewBox="0 0 24 24"><path d="M3 11. 5L12 4l9 7. 5"/><path d="M7 11.5v7.5h10V11.5"/><path d="M10 21v-7h4v7"/></svg>
+            </div>
+            <div class="tick-mark">
+              <svg viewBox="0 0 24 24"><path d="M2 16. 5l19-6-6 1.5-2.5-5-2.5 5L2 16.5z"/><path d="M12 19v3"/></svg>
+            </div>
+            <div class="tick-mark">
+              <svg viewBox="0 0 24 24"><path d="M4 6h12v12H4z"/><path d="M20 8v10"/><path d="M8 9h6"/></svg>
+            </div>
+            <div class="tick-mark">
+              <svg viewBox="0 0 24 24"><path d="M12 21s1-4 1-6c0-2-1-6-1-6s-1 4-1 6c0 2 1 6 1 6z"/><path d="M7 18s2-3 5-3 5 3 5 3"/></svg>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="labels">
+        <div class="label">
+          <span class="tag">Roots</span>
+          <span>Born into Lagos traditions</span>
+        </div>
+        <div class="label">
+          <span class="tag">Migration</span>
+          <span>Family moved to a new country</span>
+        </div>
+        <div class="label">
+          <span class="tag">Adaptation</span>
+          <span>Learning new norms while keeping traditions</span>
+        </div>
+        <div class="label">
+          <span class="tag">Growth</span>
+          <span>Embrace change and identity shifts</span>
+        </div>
+      </div>
+
+      <main class="main">
+        <section class="section journey-section">
+          <div class="kicker">The Story</div>
+          <h2 class="heading">Moving, Adapting, Becoming</h2>
+          <p class="copy">My family's migration story shapes my understanding of the word "dynamic." My parents grew up in Lagos, Nigeria, where everything was familiar—language, food, traditions, and community. The move was challenging.  My childhood stories are filled with mixed feelings: excitement, fear, hope, and doubt. In their new country, my family had to adjust swiftly while clinging to significant traditions—food, festivals, stories, and values—that kept their roots alive.</p>
+
+          <div class="stat-row">
+            <div class="stat-circle">72%</div>
+            <div class="stat-text">
+              <p class="copy"><strong>Context:</strong> The global movements and migration experiences that mirror my family's story show how identity evolves across places and time.  Nigerian immigration to Canada has increased sharply in recent years, reflecting larger patterns of migration driven by economic and security factors.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="two-col">
+            <div class="box">
+              <h4>Personal Connection</h4>
+              <ul>
+                <li>Embrace change as growth, not fear</li>
+                <li>Identity is fluid and evolving</li>
+                <li>Switch between cultures naturally</li>
+                <li>Face challenges with openness</li>
+                <li>Value adaptability and resilience</li>
+              </ul>
+            </div>
+
+            <div class="box">
+              <h4>Why This Matters</h4>
+              <ul>
+                <li>Shapes how I approach challenges</li>
+                <li>Influences my perspective on identity</li>
+                <li>Guides my interactions with others</li>
+                <li>Defines my values and worldview</li>
+                <li>Reflects my family's journey</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section edi">
+          <div class="kicker">EDI Reflection</div>
+          <h2 class="heading">Equity, Diversity & Inclusion</h2>
+          <div class="edi-grid">
+            <div class="card equity">
+              <h5>Equity</h5>
+              <p>My family's experience taught me about equity.  When they moved to a new country, they didn't start on equal footing with others. They faced accents, unfamiliar qualifications, and different social systems that affected opportunities. </p>
+              <div class="stat">46% of refugees were concentrated in the lowest income quartile upon arrival</div>
+            </div>
+
+            <div class="card diversity">
+              <h5>Diversity</h5>
+              <p>Being dynamic allows me to value diversity. My family's experience is one example among many. At school, I interact with people from diverse backgrounds and religions—each experience shaping my evolving identity.</p>
+              <div class="stat">Culture is constantly evolving—many stories, many identities</div>
+            </div>
+
+            <div class="card inclusion">
+              <h5>Inclusion</h5>
+              <p>Inclusion means creating environments where people feel they belong. My story taught me to notice who is quiet or seems out of place and to create space so different perspectives can be heard.</p>
+              <div class="stat">29% of recent immigrants reported experiencing emotional problems</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <h3>A Moving Identity</h3>
+      <p>Dynamic is more than a personality trait—it's a perspective on identity that evolves and reacts to the world.  The story of my family's migration helped me understand that equity involves addressing unequal starting points, diversity means valuing the many stories around us, and inclusion is about creating space for others.  As I continue my journey, I remain committed to staying dynamic—always learning, always growing, and always making space for others to do the same.</p>
+    </footer>
+  </div>
+</body>
+</html>
